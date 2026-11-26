@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.sites-runtime/
+.DS_Store
+*.local
+*.blend1
+*.blend2

@@ -1,0 +1,22 @@
+{
+  "glb_bytes": 15922496,
+  "mesh_objects": 81,
+  "triangles": 245352,
+  "parts": [
+    "building",
+    "balcony",
+    "truck",
+    "outriggers",
+    "boomPivot",
+    "railBase",
+    "railMiddle",
+    "railTip",
+    "platform",
+    "boxes"
+  ],
+  "blender": "5.3.0",
+  "open_angle": 0.7057295287299034,
+  "extension": 3.242146506918707,
+  "platform_carriage_offset": 0.95,
+  "revision": 3
+}
