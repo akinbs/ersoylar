@@ -19,7 +19,7 @@ npm run preview
 
 Beyaz, 72 px (mobilde 68 px) sabit navbar, kaydırmayla değişen üç süreç kartı, kurumsal tanıtım, üç hizmet alanı, dört aşamalı çalışma anlatımı, hizmet bölgesi, beş açılır soru, bordo iletişim bölümü bulunur. Footer kaldırılmıştır; sayfa iletişim bölümüyle biter. Navbar, ayrı yazı yerine onaylı logonun kendi ERSOYLAR yazısını kullanır. Bütün yazılar ve bağlantılar Canvas dışındaki normal HTML katmanındadır. Mobil menü bağlantı seçilince veya Escape ile kapanır. Hareket azaltma tercihi, sahne ve metin geçişlerini devre dışı bırakır. Telefon ve WhatsApp yalnızca iletişim bölümünde birer kez bulunur; sabit WhatsApp düğmesi ve tekrarlanan satış çağrıları kaldırılmıştır.
 
-- `src/content.ts`: Mehmet Ersoy, 0545 815 20 41, Sancaktepe ve çevresi / İstanbul Anadolu Yakası bilgileri; menü, hizmetler, sorular ve süreç metinleri.
+- `src/content.ts`: Mehmet Ersoy, 0545 576 40 50, Sancaktepe ve çevresi / İstanbul Anadolu Yakası bilgileri; menü, hizmetler, sorular ve süreç metinleri.
 - `src/App.tsx`: navbar, sticky 3D sahne, ScrollTrigger ve kart geçişleri.
 - `src/Sections.tsx`: kurumsal içerik bölümleri.
 - `src/ContactSection.tsx`: tek telefon bağlantısı, tek WhatsApp bağlantısı, Mehmet Ersoy ve hizmet bölgesi bilgisi. Önceki form ve taslak paneli sadeleştirme kapsamında kaldırılmıştır.

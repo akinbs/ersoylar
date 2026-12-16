@@ -1,9 +1,9 @@
 export const business = {
   name: 'ERSOYLAR Mobil Asansör',
   contact: 'Mehmet Ersoy',
-  phoneDisplay: '0545 815 20 41',
-  phone: '+905458152041',
-  whatsapp: '905458152041',
+  phoneDisplay: '0545 576 40 50',
+  phone: '+905455764050',
+  whatsapp: '905455764050',
   area: 'Sancaktepe ve çevresi · İstanbul Anadolu Yakası',
   origin: 'https://ersoylar-mobil-asansor-sahne.largeislet64.chatgpt.site',
 } as const
