@@ -22,7 +22,7 @@ export const navigation = [
 
 export const services = [
   { icon: 'building' as const, title: 'Katlar arası yük aktarımı', text: 'Yükün bulunduğu kat ile aktarılacağı seviye arasında mobil yük asansörüyle çalışma planlanır. İşin kapsamı, yük ve erişim bilgilerine göre değerlendirilir.', detail: 'Kat ve aktarım noktası' },
-  { icon: 'platform' as const, title: 'Balkon ve cephe erişimi', text: 'Balkon açıklığı, araç yaklaşımı ve çevredeki engeller birlikte ele alınır. Uygun erişim noktasının belirlenmesi, işin doğru başlamasına yardımcı olur.', detail: 'Konum ve yaklaşım alanı' },
+  { icon: 'platform' as const, title: 'Balkon ve cepheden yük taşıma', text: 'Balkon açıklığı, araç yaklaşımı ve çevredeki engeller birlikte ele alınır. Uygun erişim noktasının belirlenmesi, işin doğru başlamasına yardımcı olur.', detail: 'Konum ve yaklaşım alanı' },
   { icon: 'box' as const, title: 'Yükünüze göre planlama', text: 'Malzemenin niteliği, boyutu ve tahmini ağırlığı paylaşılır. Çalışma alanı ve aktarım yönü netleştirilerek ihtiyacınıza uygun bir plan üzerinde görüşülür.', detail: 'Yük bilgisi ve hazırlık' },
 ]
 
@@ -34,6 +34,7 @@ export const process = [
 ]
 
 export const faqs = [
+  { question: 'Mobil yük asansörü nedir?', answer: 'Mobil yük asansörü, araçla çalışma noktasına getirilen ve yükü ray üzerinde ilerleyen bir platformla katlar arasında aktaran asansördür. Yük, balkon veya uygun bir cephe açıklığından alınır ya da bırakılır. Uygunluk; kat, yük ve araç yaklaşımı birlikte değerlendirilerek belirlenir.' },
   { question: 'Hangi bölgelerde hizmet veriyorsunuz?', answer: 'Sancaktepe ve çevresi ile İstanbul Anadolu Yakası’nda mobil yük asansörü hizmeti için iletişime geçebilirsiniz. Çalışma yapılacak konumu paylaşarak işinizin planlamasını görüşebilirsiniz.' },
   { question: 'Fiyat bilgisi almak için neleri paylaşmalıyım?', answer: 'Konum, yükün bulunduğu kat, aktarılacak seviye, yükün türü ve yaklaşık boyutları değerlendirmeye yardımcı olur. Araç yaklaşımı ve çalışma alanının durumu da işin kapsamını etkiler. Bu bilgileri Mehmet Ersoy ile paylaşarak teklif görüşmesi yapabilirsiniz.' },
   { question: 'Yükümün asansöre uygun olduğunu nasıl öğrenebilirim?', answer: 'Yükün ölçülerini, tahmini ağırlığını ve varsa fotoğrafını paylaşın. Yükün niteliği ve erişim koşulları birlikte değerlendirilmelidir; her yük için aynı çalışma koşulları varsayılmaz.' },

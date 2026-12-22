@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-:root{font-family:'Manrope',Arial,sans-serif;color:#24282c;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--red:#d72435;--ink:#202428;--muted:#6a7076;--line:#e2e4e5;--header-height:72px}
+:root{font-family:'Manrope',Arial,sans-serif;color:#24282c;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--red:#d72435;--ink:#202428;--muted:#6a7076;--line:#e2e4e5;--nav-height:72px;--contact-bar-height:48px;--header-height:calc(var(--nav-height) + var(--contact-bar-height))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height) + 12px)}
 body{margin:0;min-width:320px}
@@ -26,9 +26,9 @@ h3{font-weight:600;letter-spacing:-.6px}
 .skip-link{position:fixed;top:12px;left:12px;z-index:100;background:#fff;padding:12px 18px;transform:translateY(-180%)}
 .skip-link:focus{transform:none}
 
-/* Compact white navigation; contact details appear only in #iletisim. */
+/* Compact white navigation with an always visible contact bar. */
 .site-header{height:var(--header-height);background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid #e8e9e9}
-.header-inner{height:100%;width:min(1320px,calc(100% - 64px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:36px}
+.header-inner{height:var(--nav-height);width:min(1320px,calc(100% - 64px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:36px}
 .brand-plate{display:flex;align-items:center;flex-shrink:0}
 .brand-plate img{display:block;width:104px;height:62px;object-fit:contain}
 .main-nav{display:flex;align-items:center;gap:26px}
@@ -39,6 +39,18 @@ h3{font-weight:600;letter-spacing:-.6px}
 .main-nav>.nav-contact{margin-left:5px;border:1px solid #d5d9db;border-radius:5px;padding:10px 20px;color:#24282c}
 .main-nav>.nav-contact:hover,.main-nav>.nav-contact[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
 .mobile-menu-toggle,.menu-backdrop{display:none}
+.contact-bar{height:var(--contact-bar-height);background:#48151e;color:#fff}
+.contact-bar-inner{height:100%;width:min(1320px,calc(100% - 64px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.contact-bar p{margin:0;font-size:14px;font-weight:600;line-height:1.3}
+.contact-bar-actions{display:flex;height:100%;flex-shrink:0}
+.contact-bar-actions a{display:flex;align-items:center;gap:8px;padding:0 20px;font-size:14px;font-weight:700;white-space:nowrap;transition:background .2s}
+.contact-bar-actions a:focus-visible{outline-color:#fff;outline-offset:-4px}
+.contact-bar-actions svg{width:18px;height:18px;stroke-width:2}
+.contact-bar-actions span{font-weight:500}
+.contact-bar-write{background:#0b7a45}
+.contact-bar-write:hover{background:#096739}
+.contact-bar-call{background:#ffffff1f}
+.contact-bar-call:hover{background:#ffffff33}
 
 /* Existing scroll scene and camera choreography. */
 .scene-section{height:455svh;position:relative}
@@ -129,7 +141,7 @@ h1>span{color:var(--red)}
 .faq-item[open] summary svg{transform:rotate(45deg)}
 .faq-item>p{margin:19px 30px 0 0;font-size:16px;color:var(--muted);line-height:1.8}
 
-/* One phone number and one WhatsApp link on the entire visible page. */
+/* Full contact details; the header bar repeats only the two actions. */
 .contact-section{background:#48151e;color:#fff;padding:100px 0}
 .contact-section .section-kicker{color:#d8b4be}
 .contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:100px;align-items:center}
@@ -150,13 +162,13 @@ h1>span{color:var(--red)}
 
 @media(min-width:1600px){.intro,.story-card{left:6%}.story-descent{left:auto;right:6%}}
 @media(max-width:1180px){
-  .header-inner{width:calc(100% - 48px);gap:24px}.main-nav{gap:20px}
+  .header-inner,.contact-bar-inner{width:calc(100% - 48px)}.header-inner{gap:24px}.main-nav{gap:20px}
   .section-shell{width:calc(100% - 80px)}.about-grid,.process-grid,.area-grid,.contact-grid{gap:65px}.faq-grid{gap:55px}
   .intro{width:34%;top:13%}h1{font-size:76px}.story-card{width:292px;padding:25px}.story-descent{width:285px}.story-card h2{font-size:28px}
 }
 @media(max-width:960px){
-  :root{--header-height:68px}
-  .header-inner{width:calc(100% - 40px)}.brand-plate img{width:96px;height:58px}
+  :root{--nav-height:68px}
+  .header-inner,.contact-bar-inner{width:calc(100% - 40px)}.brand-plate img{width:96px;height:58px}
   .mobile-menu-toggle{display:flex;align-items:center;gap:9px;background:transparent;color:var(--ink);padding:12px 0 12px 16px;font-size:13px;font-weight:600}
   .mobile-menu-toggle svg{width:21px;height:21px}
   .main-nav{display:none;position:absolute;top:var(--header-height);left:0;right:0;background:#fff;padding:20px 25px 27px;border-top:1px solid #eceeee;border-bottom:1px solid #dedfe0;max-height:calc(100svh - var(--header-height));overflow-y:auto;z-index:2}
@@ -171,6 +183,7 @@ h1>span{color:var(--red)}
   .contact-details{padding-left:28px}.contact-phone{font-size:29px;gap:12px}
 }
 @media(max-width:700px){
+  .contact-bar-inner{width:100%;padding-left:20px;gap:10px}.contact-bar p{font-size:13px}.contact-bar-actions a{padding:0 15px}.contact-bar-actions span{display:none}
   .section-shell{width:calc(100% - 44px)}h2{font-size:35px;letter-spacing:-1.5px}
   .section-kicker{font-size:12px;margin-bottom:16px}.section-symbol{margin-bottom:22px}
   .intro{top:24px;left:6%;width:88%}.hero-location{font-size:12px;margin-bottom:15px;gap:6px}.hero-location svg{height:14px;width:14px}

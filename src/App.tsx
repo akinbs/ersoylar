@@ -4,7 +4,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { SceneModel } from './scene/model'
 import { sampleJourney } from './scene/journey'
-import { navigation, stories } from './content'
+import { business, navigation, stories, whatsappUrl } from './content'
 import { Icon } from './Icons'
 import { CorporateSections } from './Sections'
 
@@ -123,6 +123,15 @@ export default function App() {
         </nav>
       </div>
       {menuOpen && <button className="menu-backdrop" type="button" aria-label="Menüyü kapat" onClick={closeMenu} />}
+      <div className="contact-bar" role="group" aria-label="Hızlı iletişim">
+        <div className="contact-bar-inner">
+          <p>WhatsApp’tan iletişime geçin</p>
+          <div className="contact-bar-actions">
+            <a className="contact-bar-write" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Yaz: WhatsApp’tan mesaj gönderin"><Icon name="message" />Yaz</a>
+            <a className="contact-bar-call" href={`tel:${business.phone}`} aria-label={`Ara: ${business.phoneDisplay}`}><Icon name="phone" />Ara<span>{business.phoneDisplay}</span></a>
+          </div>
+        </div>
+      </div>
     </header>
 
     <main>
@@ -131,9 +140,9 @@ export default function App() {
           <div className="scene-background" aria-hidden="true"><span className="background-word">ERSOYLAR</span></div>
           <div className="intro">
             <p className="hero-location"><Icon name="pin" />Sancaktepe · İstanbul Anadolu Yakası</p>
-            <p className="eyebrow">MOBİL YÜK ASANSÖRÜ</p>
-            <h1 id="scene-title">Yükseklerde<br />başlayan<br /><span>bir hareket.</span></h1>
-            <p className="intro-copy">Mobil yük asansörü ihtiyacınız için yükünüzü ve erişim noktasını birlikte planlayalım.</p>
+            <p className="eyebrow">YÜKSEKLERDE BAŞLAYAN BİR HAREKET</p>
+            <h1 id="scene-title">Mobil yük<br />asansörü<br /><span>hizmeti.</span></h1>
+            <p className="intro-copy">Sancaktepe ve İstanbul Anadolu Yakası’nda mobil yük asansörü ihtiyacınız için yükünüzü ve erişim noktasını birlikte planlayalım.</p>
             <div className="hero-actions"><a className="button button-dark" href="#hizmetler">Hizmeti keşfedin</a></div>
           </div>
           <div className="canvas-layer"><SceneBoundary>{clientReady ? <Suspense fallback={<ScenePlaceholder />}><SceneCanvas view={reducedMotion ? 'overview' : 'journey'} resetKey={0} onReady={onReady} /></Suspense> : <ScenePlaceholder />}</SceneBoundary></div>
