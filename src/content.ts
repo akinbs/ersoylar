@@ -5,7 +5,7 @@ export const business = {
   phone: '+905455764050',
   whatsapp: '905455764050',
   area: 'Sancaktepe ve çevresi · İstanbul Anadolu Yakası',
-  origin: 'https://ersoylar-mobil-asansor-sahne.largeislet64.chatgpt.site',
+  origin: 'https://xn--ersoylarmobilasansr-76b.com.tr',
 } as const
 
 export function whatsappUrl(message = 'Merhaba Mehmet Bey, mobil yük asansörü hizmeti hakkında bilgi almak istiyorum.') {
