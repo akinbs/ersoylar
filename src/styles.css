@@ -267,3 +267,20 @@ h1>span{color:var(--red)}
 }
 @media(max-width:340px){.contact-bar-actions a{font-size:13px;padding:0;gap:5px}}
 @media(min-width:620px) and (max-width:700px) and (max-height:500px){.canvas-layer{left:44%}}
+/* Portrait phones: the story text is a panel docked under the scene, so it never covers the
+   animation. It moves together with the canvas and stays off screen during the intro. */
+@media(max-width:700px) and (orientation:portrait){
+  /* Reaches the bottom edge even after the browser toolbar has collapsed. */
+  .scene-stage{--panel-height:172px;height:calc(100vh - var(--header-height));height:calc(100lvh - var(--header-height))}
+  .canvas-layer{--canvas-top:0px;--canvas-shift:355px;bottom:auto;height:calc(100svh - var(--header-height) - var(--panel-height))}
+  .reduced-motion .canvas-layer{height:auto;bottom:0}
+  .story-layer{--intro-opacity:1;inset:calc(100svh - var(--header-height) - var(--panel-height)) 0 0;background:#fff;border-top:3px solid var(--red);transform:translateY(calc(355px * var(--intro-opacity)));will-change:transform}
+  .story-card,.story-descent,.story-arrival{inset:0;width:auto;padding:18px 20px;border:0;border-radius:0;background:none;transform:translateY(12px)}
+  .story-card h2{font-size:20px;line-height:1.25;letter-spacing:-.6px;margin-bottom:8px}.story-card h2 br{display:none}
+  .story-description{min-height:70px}
+  /* Below the fold until the toolbar collapses, then it fills the space that opens up. */
+  .story-card-bottom{display:block;margin-top:20px;padding-top:14px}
+  /* The panel slides in before the first story step is active. */
+  .scene-stage[data-story="intro"] .story-loading{opacity:1;visibility:visible;transform:none}
+}
+@media(max-width:374px) and (orientation:portrait){.story-card h2{font-size:18px}}

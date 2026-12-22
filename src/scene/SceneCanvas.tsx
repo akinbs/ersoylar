@@ -46,10 +46,12 @@ function CameraRig({ view, resetKey, model }: Pick<SceneCanvasProps, 'view' | 'r
   }, [invalidate])
   // Distance the stylesheet pushes the canvas below the intro text on narrow screens.
   // The scale keeps the phone framing that used to come from an oversized, cropped canvas.
-  const { canvasShift, sceneScale } = useMemo(() => {
+  const { canvasShift, sceneScale, panelHeight } = useMemo(() => {
     const style = getComputedStyle(gl.domElement)
     return {
       canvasShift: parseFloat(style.getPropertyValue('--canvas-shift')) || 0,
+      // Phones: the story panel docked below the canvas, off screen during the intro.
+      panelHeight: parseFloat(style.getPropertyValue('--panel-height')) || 0,
       sceneScale: parseFloat(style.getPropertyValue('--scene-scale')) || 1,
     }
   }, [gl, size.width, size.height])
@@ -79,12 +81,16 @@ function CameraRig({ view, resetKey, model }: Pick<SceneCanvasProps, 'view' | 'r
     // the left 24% was outside the canvas and cut the building off mid-facade.
     const compositionWidth = wideLayout ? size.width * 0.76 : size.width * sceneScale
     // The shifted part of the canvas is below the stage: frame only what is visible.
-    const hiddenHeight = canvasShift * pose.introOpacity
+    const hiddenHeight = (canvasShift - panelHeight) * pose.introOpacity
     const visibleHeight = size.height - hiddenHeight
-    c.setViewOffset(size.width, size.height, wideLayout ? -size.width * 0.12 : 0, hiddenHeight / 2, size.width, size.height)
     const nearZoom = Math.min(compositionWidth / 7.8, visibleHeight / 6.4)
-    const farZoom = Math.min(compositionWidth / (compositionWidth < 650 ? 14.5 : 13), visibleHeight / 9.8)
+    const farZoom = panelHeight
+      ? Math.min(size.width / 8.4, visibleHeight / 7.4)
+      : Math.min(compositionWidth / (compositionWidth < 650 ? 14.5 : 13), visibleHeight / 9.8)
     c.zoom = THREE.MathUtils.lerp(nearZoom, farZoom, pose.descent)
+    // Tall phones: let the truck come to rest on the panel instead of floating above it.
+    const settle = panelHeight ? Math.max(0, visibleHeight - farZoom * 7.4) / 2 * pose.descent : 0
+    c.setViewOffset(size.width, size.height, wideLayout ? -size.width * 0.12 : 0, hiddenHeight / 2 - settle, size.width, size.height)
     c.lookAt(vectors.target)
     c.updateProjectionMatrix()
   })

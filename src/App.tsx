@@ -36,6 +36,7 @@ export default function App() {
   const stage = useRef<HTMLDivElement>(null)
   const intro = useRef<HTMLDivElement>(null)
   const canvasLayer = useRef<HTMLDivElement>(null)
+  const storyLayer = useRef<HTMLDivElement>(null)
   const header = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
   const storyRef = useRef<StoryPhase>('intro')
@@ -80,10 +81,11 @@ export default function App() {
     // Text follows the scroll even while the 3D model is still downloading.
     if (!clientReady || !section.current || !stage.current) return
     playhead.current.progress = 0
-    // Set on the two layers that use it: on the stage it would restyle every descendant per frame.
+    // Set on the layers that use it: on the stage it would restyle every descendant per frame.
     const setIntro = (opacity: number) => {
       intro.current?.style.setProperty('--intro-opacity', String(opacity))
       canvasLayer.current?.style.setProperty('--intro-opacity', String(opacity))
+      storyLayer.current?.style.setProperty('--intro-opacity', String(opacity))
     }
     if (reducedMotion) {
       setIntro(1)
@@ -167,8 +169,8 @@ export default function App() {
             </div>
           </div>
           <div className="canvas-layer" ref={canvasLayer}><SceneBoundary>{clientReady ? <Suspense fallback={<ScenePlaceholder />}><SceneCanvas view={reducedMotion ? 'overview' : 'journey'} resetKey={0} onReady={onReady} /></Suspense> : <ScenePlaceholder />}</SceneBoundary></div>
-          <div className="story-layer">{stories.map((card) => <article key={card.phase} className={`story-card story-${card.phase}`} aria-hidden={story !== card.phase}>
-            <p className="story-kicker">{card.kicker}</p><h2>{card.title.split('\n').map((line, index) => <span key={line}>{index > 0 && <br />}{line}</span>)}</h2><p className="story-description">{card.text}</p><div className="story-card-bottom">{card.tag}</div>
+          <div className="story-layer" ref={storyLayer}>{stories.map((card) => <article key={card.phase} className={`story-card story-${card.phase}`} aria-hidden={story !== card.phase}>
+            <p className="story-kicker">{card.kicker}</p><h2>{card.title.split('\n').map((line, index) => <span key={line}>{index > 0 && <>{' '}<br /></>}{line}</span>)}</h2><p className="story-description">{card.text}</p><div className="story-card-bottom">{card.tag}</div>
           </article>)}</div>
         </div>
       </section>
