@@ -115,7 +115,7 @@ export default function App() {
     <a className="skip-link" href="#kurumsal">İçeriğe geç</a>
     <header className="site-header" ref={header}>
       <div className="header-inner">
-        <a className="brand-plate" href="#anasayfa" aria-label="ERSOYLAR Mobil Asansör, anasayfa" onClick={closeMenu}><img src="/brand/ersoylar-logo.png" alt="ERSOYLAR Mobil Asansör" width="1620" height="971" fetchPriority="high" /></a>
+        <a className="brand-plate" href="#anasayfa" aria-label="ERSOYLAR Mobil Asansör, anasayfa" onClick={closeMenu}><img src="/brand/ersoylar-logo.webp" alt="ERSOYLAR Mobil Asansör" width="480" height="288" fetchPriority="high" /></a>
         <button className="mobile-menu-toggle" ref={menuButton} type="button" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen((open) => !open)}><span>{menuOpen ? 'Kapat' : 'Menü'}</span><Icon name={menuOpen ? 'close' : 'menu'} /></button>
         <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} id="main-nav" aria-label="Ana menü">
           {navigation.map((link) => <a key={link.id} href={`#${link.id}`} aria-current={activeSection === link.id ? 'location' : undefined} onClick={closeMenu}>{link.label}</a>)}

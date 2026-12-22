@@ -13,13 +13,17 @@ const server = await createServer({
 })
 try {
   const { default: App } = await server.ssrLoadModule('/src/App.tsx')
-  const { business } = await server.ssrLoadModule('/src/content.ts')
+  const { business, districts } = await server.ssrLoadModule('/src/content.ts')
   const markup = renderToString(createElement(App))
   const organizationId = `${business.origin}/#organization`
-  const areaServed = [{ '@type': 'Place', name: 'Sancaktepe ve çevresi' }, { '@type': 'Place', name: 'İstanbul Anadolu Yakası' }]
+  const areaServed = [{ '@type': 'Place', name: 'Sancaktepe ve çevresi' }, { '@type': 'Place', name: 'İstanbul Anadolu Yakası' }, ...districts.map((name) => ({ '@type': 'AdministrativeArea', name: `${name}, İstanbul` }))]
   const structured = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'WebSite', '@id': `${business.origin}/#website`, url: `${business.origin}/`,
+        name: business.name, inLanguage: 'tr', publisher: { '@id': organizationId },
+      },
       {
         '@type': 'Organization', '@id': organizationId, name: business.name,
         url: `${business.origin}/`, logo: `${business.origin}/brand/ersoylar-logo.png`,

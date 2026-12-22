@@ -1,4 +1,4 @@
-import { faqs, process, services } from './content'
+import { districts, faqs, process, services } from './content'
 import { Icon } from './Icons'
 import ContactSection from './ContactSection'
 
@@ -37,7 +37,7 @@ export function CorporateSections() {
 
     <section className="area-section" id="hizmet-bolgesi" aria-labelledby="area-title">
       <div className="section-shell area-grid">
-        <div data-reveal><p className="section-kicker">HİZMET BÖLGEMİZ</p><h2 id="area-title">Anadolu Yakası’nda<br />mobil yük asansörü.</h2><p className="lead-copy">Sancaktepe ve çevresi ile İstanbul Anadolu Yakası’ndaki mobil yük asansörü ihtiyaçlarınız için.</p><p>Çalışma konumuna, yükün özelliklerine ve araç erişimine göre birlikte planlama.</p></div>
+        <div data-reveal><p className="section-kicker">HİZMET BÖLGEMİZ</p><h2 id="area-title">Anadolu Yakası’nda<br />mobil yük asansörü.</h2><p className="lead-copy">Sancaktepe ve çevresi ile İstanbul Anadolu Yakası’ndaki mobil yük asansörü ihtiyaçlarınız için.</p><p>{`${districts.slice(0, -1).join(', ')} ve ${districts.at(-1)} için konumunuzu paylaşın.`}</p><p>Çalışma konumuna, yükün özelliklerine ve araç erişimine göre birlikte planlama.</p></div>
         <div className="area-panel" data-reveal><Icon name="pin" /><p>İSTANBUL</p><h3>Anadolu Yakası</h3><span>Sancaktepe ve çevresi</span></div>
       </div>
     </section>

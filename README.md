@@ -28,7 +28,7 @@ Beyaz sabit navbar ve onunla birlikte sabit kalan “WhatsApp’tan yaz” / “
 - `src/main.tsx`: geliştirmede render, ön render içeren üretimde hydration.
 - `scripts/check-site.mjs`: HTML içeriği, tek H1, bölüm bağlantıları, gerçek telefon/WhatsApp, kaldırılmış teknik arayüz, canonical ve yapılandırılmış veri kontrolü.
 
-Alan adı değişirse `src/content.ts` içindeki origin ile `index.html` canonical ve sosyal paylaşım URL'leri birlikte güncellenmelidir. SEO için HTML çıktısı hazırlanmıştır; arama motorunda indekslenme veya sıralama doğrulanmamıştır. Mevcut Sites önizlemesi sahibine özeldir; herkese açık erişim ayarı değiştirilmemiştir.
+Üretim alan adı `https://mobilyukasansoru.com.tr` adresidir (www'suz). Navbar, onaylı logonun küçültülmüş `ersoylar-logo.webp` kopyasını; sosyal paylaşım `ersoylar-paylasim.png` görselini kullanır. Alan adı değişirse `src/content.ts` içindeki origin ile `index.html` canonical ve sosyal paylaşım URL'leri ve `scripts/check-site.mjs` içindeki origin birlikte güncellenmelidir. SEO için HTML çıktısı hazırlanmıştır; arama motorunda indekslenme veya sıralama doğrulanmamıştır. Mevcut Sites önizlemesi sahibine özeldir; herkese açık erişim ayarı değiştirilmemiştir.
 
 ## Blok 2 akışı
 
