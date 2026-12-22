@@ -9,11 +9,12 @@ assert.ok(html.includes('https://wa.me/905455764050?text='), 'WhatsApp points to
 assert.ok(html.includes('Mehmet Ersoy'), 'Contact name is in static HTML')
 const contactSection = html.match(/<section[^>]*id="iletisim"[^>]*>.*?<\/section>/s)?.[0] ?? ''
 const header = html.match(/<header[^>]*class="site-header"[^>]*>.*?<\/header>/s)?.[0] ?? ''
-for (const [name, part] of [['contact section', contactSection], ['sticky header', header]]) {
+const hero = html.match(/<div class="hero-actions">.*?<\/div>/s)?.[0] ?? ''
+for (const [name, part] of [['contact section', contactSection], ['sticky header', header], ['hero', hero]]) {
   assert.equal((part.match(/href="tel:\+905455764050"/g) ?? []).length, 1, `One telephone link in the ${name}`)
   assert.equal((part.match(/href="https:\/\/wa.me\/905455764050\?/g) ?? []).length, 1, `One WhatsApp link in the ${name}`)
 }
-assert.equal((html.match(/href="(?:tel:|https:\/\/wa.me\/)/g) ?? []).length, 4, 'Contact links appear only in the header and contact section')
+assert.equal((html.match(/href="(?:tel:|https:\/\/wa.me\/)/g) ?? []).length, 6, 'Contact links appear only in the header, hero and contact section')
 const keyword = 'mobil yük asansörü'
 const text = (value) => value.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLocaleLowerCase('tr')
 for (const [name, pattern] of [['title', /<title>(.*?)<\/title>/s], ['description', /<meta name="description" content="([^"]*)"/], ['H1', /<h1[^>]*>(.*?)<\/h1>/s]]) {

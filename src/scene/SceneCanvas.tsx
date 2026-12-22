@@ -62,6 +62,7 @@ function CameraRig({ view, resetKey, model }: Pick<SceneCanvasProps, 'view' | 'r
     c.updateProjectionMatrix()
   })
   useEffect(() => {
+    // Also runs when the model arrives, so the opening frame is drawn before any scroll.
     if (view === 'journey') { invalidate(); return }
     const c = camera as THREE.OrthographicCamera
     const close = view === 'balcony'
@@ -79,7 +80,7 @@ function CameraRig({ view, resetKey, model }: Pick<SceneCanvasProps, 'view' | 'r
       controls.current.update()
     }
     invalidate()
-  }, [camera, size.width, size.height, view, resetKey, wideLayout, invalidate])
+  }, [camera, size.width, size.height, view, resetKey, wideLayout, model, invalidate])
   if (view === 'journey') return null
   return (
     <OrbitControls ref={controls} makeDefault enableDamping dampingFactor={0.08}

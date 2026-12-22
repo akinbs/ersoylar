@@ -1,5 +1,5 @@
 import { business, whatsappUrl } from './content'
-import { Icon } from './Icons'
+import { Icon, WhatsAppIcon } from './Icons'
 
 export default function ContactSection() {
   return <section className="contact-section" id="iletisim" aria-labelledby="contact-title">
@@ -13,7 +13,7 @@ export default function ContactSection() {
         <div className="contact-person"><strong>{business.contact}</strong><span>ERSOYLAR Mobil Asansör</span></div>
         <a className="contact-phone" href={`tel:${business.phone}`}><Icon name="phone" />{business.phoneDisplay}</a>
         <p className="contact-area">Sancaktepe ve çevresi<br />İstanbul Anadolu Yakası</p>
-        <a className="button button-dark" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp’tan yazın</a>
+        <a className="button action-whatsapp" href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />WhatsApp’tan yazın</a>
       </div>
     </div>
   </section>
