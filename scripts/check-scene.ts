@@ -2,11 +2,20 @@ import assert from 'node:assert/strict'
 import * as THREE from 'three'
 import { readFile } from 'node:fs/promises'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { NodeIO } from '@gltf-transform/core'
+import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions'
+import { MeshoptDecoder } from 'meshoptimizer'
 import { createSceneModel, PART_NAMES } from '../src/scene/model'
 import { BALCONY_RIGHT, BALCONY_TOP, PLATFORM_CARRIAGE_OFFSET, PLATFORM_DECK_TOP, PLATFORM_HALF_WIDTH, RAIL_LENGTH, PIVOT_POSITION } from '../src/scene/rig'
 import { JOURNEY } from '../src/scene/journey'
 
-const bytes = await readFile(new URL('../public/models/ersoylar-scene.glb', import.meta.url))
+// Node has no image decoder: check the shipped geometry and rig without the palette texture.
+await MeshoptDecoder.ready
+const io = new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization]).registerDependencies({ 'meshopt.decoder': MeshoptDecoder })
+const shipped = await io.readBinary(await readFile(new URL('../public/models/ersoylar-scene.glb', import.meta.url)))
+for (const texture of shipped.getRoot().listTextures()) texture.dispose()
+for (const extension of shipped.getRoot().listExtensionsUsed()) if (extension.extensionName === 'EXT_meshopt_compression') extension.dispose()
+const bytes = await io.writeBinary(shipped)
 const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer
 const asset = await new GLTFLoader().parseAsync(buffer, '')
 const model = createSceneModel(asset.scene)

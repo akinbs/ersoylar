@@ -41,7 +41,7 @@ bpy.context.view_layer.update()
 bpy.ops.object.select_all(action='DESELECT')
 for o in root.children_recursive:o.select_set(True)
 root.select_set(True)
-model=os.path.join(project,'public/models/ersoylar-scene.glb')
+model=os.path.join(project,'assets/blender/ersoylar-scene.source.glb')
 bpy.ops.export_scene.gltf(filepath=model,export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_extras=True,export_animations=False,export_cameras=False,export_lights=False)
 with open(model,'rb')as f:
     data=f.read()

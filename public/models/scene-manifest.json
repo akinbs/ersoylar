@@ -1,7 +1,7 @@
 {
-  "glb_bytes": 15922496,
-  "mesh_objects": 81,
-  "triangles": 245352,
+  "glb_bytes": 450308,
+  "mesh_objects": 16,
+  "triangles": 44654,
   "parts": [
     "building",
     "balcony",

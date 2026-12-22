@@ -3,7 +3,8 @@ import type { ReactNode } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { SceneModel } from './scene/model'
-import { sampleJourney } from './scene/journey'
+import { isSamePose, sampleJourney } from './scene/journey'
+import type { JourneyPose } from './scene/journey'
 import { business, navigation, stories, whatsappUrl } from './content'
 import { Icon, WhatsAppIcon } from './Icons'
 import { CorporateSections } from './Sections'
@@ -33,6 +34,8 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('anasayfa')
   const section = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const intro = useRef<HTMLDivElement>(null)
+  const canvasLayer = useRef<HTMLDivElement>(null)
   const header = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
   const storyRef = useRef<StoryPhase>('intro')
@@ -77,18 +80,24 @@ export default function App() {
     // Text follows the scroll even while the 3D model is still downloading.
     if (!clientReady || !section.current || !stage.current) return
     playhead.current.progress = 0
+    // Set on the two layers that use it: on the stage it would restyle every descendant per frame.
+    const setIntro = (opacity: number) => {
+      intro.current?.style.setProperty('--intro-opacity', String(opacity))
+      canvasLayer.current?.style.setProperty('--intro-opacity', String(opacity))
+    }
     if (reducedMotion) {
-      stage.current.style.setProperty('--intro-opacity', '1')
-      stage.current.style.setProperty('--intro-shift', '0px')
+      setIntro(1)
       storyRef.current = 'intro'
       setStory('intro')
       return
     }
+    let drawn: JourneyPose | null = null
     const render = () => {
       const pose = sampleJourney(playhead.current.progress)
-      modelRef.current?.setJourneyProgress(pose.progress)
-      stage.current?.style.setProperty('--intro-opacity', String(pose.introOpacity))
-      stage.current?.style.setProperty('--intro-shift', `${(1 - pose.introOpacity) * -24}px`)
+      // Scrolling through a pause in the choreography costs no 3D frame.
+      if (!drawn || !isSamePose(drawn, pose)) modelRef.current?.setJourneyProgress(pose.progress)
+      if (drawn?.introOpacity !== pose.introOpacity) setIntro(pose.introOpacity)
+      drawn = pose
       const nextStory: StoryPhase = pose.progress < 0.27 ? 'intro' : pose.phase === 'balcony' ? 'intro' : pose.phase
       if (storyRef.current !== nextStory) { storyRef.current = nextStory; setStory(nextStory) }
     }
@@ -147,7 +156,7 @@ export default function App() {
       <section className="scene-section" id="anasayfa" ref={section} aria-labelledby="scene-title">
         <div className="scene-stage" ref={stage} data-story={story}>
           <div className="scene-background" aria-hidden="true"><span className="background-word">ERSOYLAR</span></div>
-          <div className="intro">
+          <div className="intro" ref={intro}>
             <p className="hero-location"><Icon name="pin" />Sancaktepe · İstanbul Anadolu Yakası</p>
             <p className="eyebrow">YÜKSEKLERDE BAŞLAYAN BİR HAREKET</p>
             <h1 id="scene-title">Mobil yük<br />asansörü<br /><span>hizmeti.</span></h1>
@@ -157,7 +166,7 @@ export default function App() {
               <a className="button action-call" href={`tel:${business.phone}`}><Icon name="phone" />Hemen arayın</a>
             </div>
           </div>
-          <div className="canvas-layer"><SceneBoundary>{clientReady ? <Suspense fallback={<ScenePlaceholder />}><SceneCanvas view={reducedMotion ? 'overview' : 'journey'} resetKey={0} onReady={onReady} /></Suspense> : <ScenePlaceholder />}</SceneBoundary></div>
+          <div className="canvas-layer" ref={canvasLayer}><SceneBoundary>{clientReady ? <Suspense fallback={<ScenePlaceholder />}><SceneCanvas view={reducedMotion ? 'overview' : 'journey'} resetKey={0} onReady={onReady} /></Suspense> : <ScenePlaceholder />}</SceneBoundary></div>
           <div className="story-layer">{stories.map((card) => <article key={card.phase} className={`story-card story-${card.phase}`} aria-hidden={story !== card.phase}>
             <p className="story-kicker">{card.kicker}</p><h2>{card.title.split('\n').map((line, index) => <span key={line}>{index > 0 && <br />}{line}</span>)}</h2><p className="story-description">{card.text}</p><div className="story-card-bottom">{card.tag}</div>
           </article>)}</div>

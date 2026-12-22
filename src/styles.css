@@ -55,10 +55,10 @@ h3{font-weight:600;letter-spacing:-.6px}
 
 /* Existing scroll scene and camera choreography. */
 .scene-section{height:455svh;position:relative}
-.scene-stage{height:calc(100svh - var(--header-height));position:sticky;top:var(--header-height);overflow:hidden;isolation:isolate;--intro-opacity:1;--intro-shift:0px}
+.scene-stage{height:calc(100svh - var(--header-height));position:sticky;top:var(--header-height);overflow:hidden;isolation:isolate}
 .scene-background{position:absolute;inset:0;z-index:-1;background:#f6f7f6;pointer-events:none}
 .background-word{position:absolute;right:-2%;bottom:5%;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:clamp(150px,23vw,390px);font-weight:800;line-height:1;letter-spacing:-5px;color:#e9edeb;opacity:.5}
-.intro{position:absolute;left:4.4%;top:15%;width:32%;z-index:4;opacity:var(--intro-opacity);transform:translateY(var(--intro-shift));pointer-events:none}
+.intro{position:absolute;left:4.4%;top:15%;width:32%;z-index:4;--intro-opacity:1;opacity:var(--intro-opacity);transform:translateY(calc((1 - var(--intro-opacity)) * -24px));will-change:opacity,transform;pointer-events:none}
 .intro a{pointer-events:auto}
 .hero-location{display:flex;align-items:center;gap:8px;font-size:12px;color:#737b78;line-height:1.5;margin:0 0 22px}
 .hero-location svg{width:15px;height:15px;color:var(--red)}
@@ -68,7 +68,8 @@ h1>span{color:var(--red)}
 .intro-copy{max-width:360px;color:#66716b;font-size:16px;line-height:1.8;margin-bottom:28px}
 /* The canvas keeps one size while scrolling: resizing it clears the WebGL buffer and
    flickers. --canvas-shift moves it below the intro text; CameraRig reads the same value. */
-.canvas-layer{--canvas-top:0px;--canvas-shift:0px;position:absolute;inset:0;top:var(--canvas-top);z-index:1;transform:translateY(calc(var(--canvas-shift) * var(--intro-opacity)))}
+.canvas-layer{--intro-opacity:1;--canvas-top:0px;--canvas-shift:0px;--scene-scale:1;position:absolute;inset:0;top:var(--canvas-top);z-index:1;transform:translateY(calc(var(--canvas-shift) * var(--intro-opacity)));will-change:transform}
+.reduced-motion .intro,.reduced-motion .canvas-layer{will-change:auto}
 .reduced-motion .canvas-layer{top:calc(var(--canvas-top) + var(--canvas-shift));transform:none}
 .scene-viewport{width:100%;height:100%;position:relative}
 .scene-viewport canvas{display:block;touch-action:pan-y!important}
@@ -190,7 +191,7 @@ h1>span{color:var(--red)}
   .intro{top:22px;left:20px;right:20px;width:auto}.hero-location{font-size:12px;margin-bottom:15px;gap:6px}.hero-location svg{height:14px;width:14px}
   .eyebrow{font-size:12px;letter-spacing:1.2px;margin-bottom:16px}h1{font-size:54px;line-height:.94;letter-spacing:-.7px;margin-bottom:16px}
   .intro-copy{font-size:16px;line-height:1.55;max-width:350px;margin-bottom:0}.hero-actions{display:none}
-  .canvas-layer{--canvas-top:210px;--canvas-shift:145px;left:-20%;right:-20%}
+  .canvas-layer{--canvas-top:210px;--canvas-shift:145px;--scene-scale:1.4}
   .background-word{font-size:140px;letter-spacing:-2px;right:-12%;bottom:8%}
   .story-card,.story-descent,.story-arrival{left:20px;right:20px;top:16px;width:auto;padding:18px 20px;transform:translateY(20px)}
   .story-card:before{display:none}.story-kicker{font-size:11px;margin-bottom:8px}
@@ -257,7 +258,7 @@ h1>span{color:var(--red)}
   .eyebrow{font-size:11px;letter-spacing:.8px;margin-bottom:12px}
   h1{font-size:44px;margin-bottom:12px}
   .intro-copy{font-size:15px;line-height:1.5;margin-bottom:0}
-  .canvas-layer{--canvas-top:0px;--canvas-shift:0px;left:0;right:0}
+  .canvas-layer{--canvas-top:0px;--canvas-shift:0px;--scene-scale:1}
   .story-card,.story-descent,.story-arrival{top:16px;left:20px;right:auto;width:40%;padding:18px 20px}
   .story-card:before,.story-card-bottom{display:none}
   .story-kicker{margin-bottom:8px}.story-card h2{font-size:23px;margin-bottom:10px}

@@ -53,6 +53,10 @@ blender --background assets/blender/ersoylar-sahne.blend --python scripts/blende
 
 Kabin, eğimli ön cam, aynalar, silecekler, kapı çizgileri, ızgara, farlar, lastik dişleri, bijonlar, şasi, yaylar, çamurluklar, takım sandığı, hidrolik pistonlar ve hortumlar modellenmiştir. Raylar flanşlı profiller, bindirme blokları, tel halat ve makaralar içerir. Platformda metal döşeme, köşeleri yuvarlatılmış korkuluk ve üçgen destekler bulunur. Bina pencere doğramaları, denizlikler, çatı, balkon karoları ve ayrı üç koliyle hazırlanmıştır. Araç herhangi bir üretici veya gerçek kapasiteyi temsil etmez.
 
+### Web modeli optimizasyonu
+
+Blender betikleri ayrıntılı modeli `assets/blender/ersoylar-scene.source.glb` olarak yazar. Ardından `npm run model:optimize` çalıştırılmalıdır; siteye giden `public/models/ersoylar-scene.glb` dosyasını bu komut üretir. Komut her hareketli parçayı tek mesh'te birleştirir, renkleri palet dokusuna taşır, pahlı kutuları sadeleştirir ve dosyayı sıkıştırır. Cihaza göre çözünürlük ve gölge ayarları `src/scene/quality.ts` içindedir.
+
 ## Parça hiyerarşisi
 
 ```text
