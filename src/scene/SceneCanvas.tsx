@@ -30,7 +30,7 @@ function SceneObjects({ onReady }: Pick<SceneCanvasProps, 'onReady'>) {
 }
 
 function CameraRig({ view, resetKey, model }: Pick<SceneCanvasProps, 'view' | 'resetKey'> & { model: SceneModel | null }) {
-  const { camera, size, invalidate } = useThree()
+  const { camera, size, invalidate, gl } = useThree()
   const [wideLayout, setWideLayout] = useState(() => window.matchMedia('(min-width: 701px)').matches)
   const controls = useRef<OrbitControlsImpl>(null)
   useEffect(() => {
@@ -39,6 +39,8 @@ function CameraRig({ view, resetKey, model }: Pick<SceneCanvasProps, 'view' | 'r
     media.addEventListener('change', update)
     return () => media.removeEventListener('change', update)
   }, [invalidate])
+  // Distance the stylesheet pushes the canvas below the intro text on narrow screens.
+  const canvasShift = useMemo(() => parseFloat(getComputedStyle(gl.domElement).getPropertyValue('--canvas-shift')) || 0, [gl, size.width, size.height])
   const vectors = useMemo(() => ({ target: new THREE.Vector3(), track: new THREE.Vector3(), offset: new THREE.Vector3(), opening: new THREE.Vector3(-3.3, 10.6, 0.7) }), [])
   useFrame(() => {
     if (view !== 'journey' || !model) return
@@ -54,9 +56,12 @@ function CameraRig({ view, resetKey, model }: Pick<SceneCanvasProps, 'view' | 'r
     // Keep the original framing, but render into the whole screen. Previously
     // the left 24% was outside the canvas and cut the building off mid-facade.
     const compositionWidth = wideLayout ? size.width * 0.76 : size.width
-    c.setViewOffset(size.width, size.height, wideLayout ? -size.width * 0.12 : 0, 0, size.width, size.height)
-    const nearZoom = Math.min(compositionWidth / 7.8, size.height / 6.4)
-    const farZoom = Math.min(compositionWidth / (compositionWidth < 650 ? 14.5 : 13), size.height / 9.8)
+    // The shifted part of the canvas is below the stage: frame only what is visible.
+    const hiddenHeight = canvasShift * pose.introOpacity
+    const visibleHeight = size.height - hiddenHeight
+    c.setViewOffset(size.width, size.height, wideLayout ? -size.width * 0.12 : 0, hiddenHeight / 2, size.width, size.height)
+    const nearZoom = Math.min(compositionWidth / 7.8, visibleHeight / 6.4)
+    const farZoom = Math.min(compositionWidth / (compositionWidth < 650 ? 14.5 : 13), visibleHeight / 9.8)
     c.zoom = THREE.MathUtils.lerp(nearZoom, farZoom, pose.descent)
     c.lookAt(vectors.target)
     c.updateProjectionMatrix()
@@ -110,7 +115,7 @@ export default function SceneCanvas({ view, resetKey, onReady }: SceneCanvasProp
   return (
     <div className="scene-viewport" role="img" aria-label="Mobil yük asansörü sahnesi: solda apartman ve balkon, sağ altta sabit kamyon, üç parçalı ray üzerinde yatay platform ve üç koli.">
       <Canvas orthographic camera={{ position: [17, 16, 27], near: 0.1, far: 180, zoom: 40 }}
-        shadows dpr={[1, 1.75]} frameloop="demand"
+        shadows dpr={[1, 1.75]} frameloop="demand" resize={{ scroll: false }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         fallback={<div className="scene-fallback">Bu sahne için WebGL destekleyen bir tarayıcı gerekiyor.</div>}
         onCreated={({ gl }) => {

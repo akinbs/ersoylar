@@ -66,7 +66,10 @@ h3{font-weight:600;letter-spacing:-.6px}
 h1{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:clamp(62px,6vw,94px);font-weight:700;line-height:.98;letter-spacing:-1.3px;margin:0 0 25px}
 h1>span{color:var(--red)}
 .intro-copy{max-width:360px;color:#66716b;font-size:16px;line-height:1.8;margin-bottom:28px}
-.canvas-layer{position:absolute;inset:0;z-index:1}
+/* The canvas keeps one size while scrolling: resizing it clears the WebGL buffer and
+   flickers. --canvas-shift moves it below the intro text; CameraRig reads the same value. */
+.canvas-layer{--canvas-top:0px;--canvas-shift:0px;position:absolute;inset:0;top:var(--canvas-top);z-index:1;transform:translateY(calc(var(--canvas-shift) * var(--intro-opacity)))}
+.reduced-motion .canvas-layer{top:calc(var(--canvas-top) + var(--canvas-shift));transform:none}
 .scene-viewport{width:100%;height:100%;position:relative}
 .scene-viewport canvas{display:block;touch-action:pan-y!important}
 .scene-loading,.scene-unavailable{position:absolute;inset:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;color:#87908c;font-size:14px;line-height:1.7}
@@ -187,7 +190,7 @@ h1>span{color:var(--red)}
   .intro{top:22px;left:20px;right:20px;width:auto}.hero-location{font-size:12px;margin-bottom:15px;gap:6px}.hero-location svg{height:14px;width:14px}
   .eyebrow{font-size:12px;letter-spacing:1.2px;margin-bottom:16px}h1{font-size:54px;line-height:.94;letter-spacing:-.7px;margin-bottom:16px}
   .intro-copy{font-size:16px;line-height:1.55;max-width:350px;margin-bottom:0}.hero-actions{display:none}
-  .canvas-layer{left:-20%;right:-20%;top:calc(210px + 145px * var(--intro-opacity));bottom:0}
+  .canvas-layer{--canvas-top:210px;--canvas-shift:145px;left:-20%;right:-20%}
   .background-word{font-size:140px;letter-spacing:-2px;right:-12%;bottom:8%}
   .story-card,.story-descent,.story-arrival{left:20px;right:20px;top:16px;width:auto;padding:18px 20px;transform:translateY(20px)}
   .story-card:before{display:none}.story-kicker{font-size:11px;margin-bottom:8px}
@@ -207,7 +210,7 @@ h1>span{color:var(--red)}
   .area-panel{display:none}.area-grid>div>p:last-child{margin-bottom:0}
   .faq-grid>div:first-child>p:not(.section-kicker){max-width:none}.faq-item{padding-bottom:22px;margin-bottom:22px}.faq-item summary{font-size:16px;gap:18px}.faq-item>p{margin-right:18px}
   .contact-details{border-left:0;border-top:1px solid #ffffff26;padding:30px 0 0}.contact-details .button{width:100%}.contact-copy h2{font-size:35px}.contact-phone{font-size:31px;letter-spacing:-1px;gap:12px}
-  .reduced-motion .scene-section,.reduced-motion .scene-stage{min-height:820px;height:calc(100svh - var(--header-height))}.reduced-motion .canvas-layer{top:355px}
+  .reduced-motion .scene-section,.reduced-motion .scene-stage{min-height:820px;height:calc(100svh - var(--header-height))}
 }
 @media(max-width:360px){h1{font-size:50px}.contact-phone{font-size:27px}.story-card h2{font-size:22px}}
 @media(max-height:740px) and (min-width:701px){.intro{top:8%}.hero-location{margin-bottom:12px}.eyebrow{margin-bottom:14px}h1{font-size:66px;margin-bottom:18px}.intro-copy{margin-bottom:20px}.story-card{top:17%}.story-descent{top:5%}.story-card h2{font-size:27px}}
@@ -236,7 +239,7 @@ h1>span{color:var(--red)}
 @media(min-width:701px) and (max-width:960px) and (orientation:portrait){
   .intro{top:36px;left:40px;width:calc(100% - 80px)}
   .intro-copy{max-width:520px;margin-bottom:0}
-  .canvas-layer{top:calc(130px + 290px * var(--intro-opacity))}
+  .canvas-layer{--canvas-top:130px;--canvas-shift:290px}
   .story-card{left:40px}.story-descent{left:auto;right:40px}
 }
 /* Small laptops and landscape tablets: keep both hero actions on screen. */
@@ -254,12 +257,12 @@ h1>span{color:var(--red)}
   .eyebrow{font-size:11px;letter-spacing:.8px;margin-bottom:12px}
   h1{font-size:44px;margin-bottom:12px}
   .intro-copy{font-size:15px;line-height:1.5;margin-bottom:0}
-  .canvas-layer{top:0;left:0;right:0}
+  .canvas-layer{--canvas-top:0px;--canvas-shift:0px;left:0;right:0}
   .story-card,.story-descent,.story-arrival{top:16px;left:20px;right:auto;width:40%;padding:18px 20px}
   .story-card:before,.story-card-bottom{display:none}
   .story-kicker{margin-bottom:8px}.story-card h2{font-size:23px;margin-bottom:10px}
   .story-description{font-size:14px;line-height:1.5;margin-bottom:0}
-  .reduced-motion .scene-section,.reduced-motion .scene-stage{min-height:320px}.reduced-motion .canvas-layer{top:0}
+  .reduced-motion .scene-section,.reduced-motion .scene-stage{min-height:320px}
 }
 @media(max-width:340px){.contact-bar-actions a{font-size:13px;padding:0;gap:5px}}
 @media(min-width:620px) and (max-width:700px) and (max-height:500px){.canvas-layer{left:44%}}

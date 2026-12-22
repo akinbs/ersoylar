@@ -36,6 +36,8 @@ export default function App() {
   const header = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
   const storyRef = useRef<StoryPhase>('intro')
+  const modelRef = useRef<SceneModel | null>(null)
+  const playhead = useRef({ progress: 0 })
   const onReady = useCallback((next: SceneModel) => setModel(next), [])
 
   useEffect(() => {
@@ -72,31 +74,38 @@ export default function App() {
   }, [menuOpen])
 
   useLayoutEffect(() => {
-    if (!model || !section.current || !stage.current) return
+    // Text follows the scroll even while the 3D model is still downloading.
+    if (!clientReady || !section.current || !stage.current) return
+    playhead.current.progress = 0
     if (reducedMotion) {
-      model.reset()
       stage.current.style.setProperty('--intro-opacity', '1')
       stage.current.style.setProperty('--intro-shift', '0px')
       storyRef.current = 'intro'
       setStory('intro')
       return
     }
-    const playhead = { progress: 0 }
     const render = () => {
-      const pose = sampleJourney(playhead.progress)
-      model.setJourneyProgress(pose.progress)
+      const pose = sampleJourney(playhead.current.progress)
+      modelRef.current?.setJourneyProgress(pose.progress)
       stage.current?.style.setProperty('--intro-opacity', String(pose.introOpacity))
       stage.current?.style.setProperty('--intro-shift', `${(1 - pose.introOpacity) * -24}px`)
       const nextStory: StoryPhase = pose.progress < 0.27 ? 'intro' : pose.phase === 'balcony' ? 'intro' : pose.phase
       if (storyRef.current !== nextStory) { storyRef.current = nextStory; setStory(nextStory) }
     }
-    const tween = gsap.to(playhead, {
+    const tween = gsap.to(playhead.current, {
       progress: 1, ease: 'none', onUpdate: render,
       scrollTrigger: { trigger: section.current, start: () => `top ${header.current?.offsetHeight ?? 96}px`, end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
     })
     render()
     ScrollTrigger.refresh()
     return () => { tween.scrollTrigger?.kill(); tween.kill() }
+  }, [clientReady, reducedMotion])
+
+  // A model that arrives mid-scroll starts at the current position.
+  useLayoutEffect(() => {
+    modelRef.current = model
+    if (reducedMotion) model?.reset()
+    else model?.setJourneyProgress(sampleJourney(playhead.current.progress).progress)
   }, [model, reducedMotion])
 
   useLayoutEffect(() => {
